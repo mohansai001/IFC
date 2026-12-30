@@ -5,103 +5,151 @@ import './App.css'
 
 /**
  * App Component
- * Main application component with Tailwind CSS styling and counter functionality.
- * Features a hero section, documentation links, and social media connections.
+ * Uses design system components and patterns from .github/design-system/
  */
 function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'linear-gradient(to bottom right, #f0f9ff, #e0f2fe)' }}>
       {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center py-16 px-4 sm:py-24">
-        <div className="mb-8 flex gap-4 items-center">
-          <img src={viteLogo} alt="Vite logo" className="w-16 h-16" />
-          <span className="text-2xl font-semibold text-gray-700 dark:text-gray-300">+</span>
-          <img src={reactLogo} alt="React logo" className="w-16 h-16" />
+      <section style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', gap: '1rem' }}>
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <img src={viteLogo} alt="Vite logo" style={{ width: '64px', height: '64px' }} />
+          <span style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>+</span>
+          <img src={reactLogo} alt="React logo" style={{ width: '64px', height: '64px' }} />
         </div>
 
-        <h1 className="text-5xl sm:text-6xl font-bold text-center bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-4">
+        <h1 style={{ fontSize: '3rem', fontWeight: 'bold', textAlign: 'center', margin: 0 }}>
           Vite + React + Tailwind
         </h1>
 
-        <p className="text-lg text-gray-600 dark:text-gray-400 text-center max-w-2xl mb-8">
-          Build fast, modern web applications with Vite, React, and Tailwind CSS.
+        <p style={{ fontSize: '1.125rem', textAlign: 'center', maxWidth: '32rem', color: '#666', margin: 0 }}>
+          Built with design system patterns from .github/design-system/
         </p>
 
+        {/* Button using design system */}
         <button
           type="button"
           onClick={() => setCount((count) => count + 1)}
-          className="mb-4 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-700"
+          className="btn btn-primary btn-lg"
+          style={{ marginTop: '1rem' }}
           aria-label="Increment counter"
         >
-          Count: <span className="font-bold">{count}</span>
+          Count: <span style={{ fontWeight: 'bold', marginLeft: '0.5rem' }}>{count}</span>
         </button>
 
-        <p className="text-sm text-gray-500 dark:text-gray-400">
-          Click the button to increment the counter
+        <p style={{ fontSize: '0.875rem', color: '#999', margin: 0 }}>
+          Click to increment
         </p>
       </section>
 
-      {/* Features Section */}
-      <section className="py-16 px-4 sm:py-24">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">
-            Why use Vite + React + Tailwind?
+      {/* Features Section with Design System Cards */}
+      <section style={{ padding: '4rem 1rem', background: '#fff' }}>
+        <div style={{ maxWidth: '64rem', margin: '0 auto' }}>
+          <h2 style={{ fontSize: '2.25rem', fontWeight: 'bold', textAlign: 'center', marginBottom: '3rem' }}>
+            Design System Features
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">⚡</div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                Lightning Fast
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
+            {/* Feature Card 1 */}
+            <div className="card">
+              <div style={{ fontSize: '2.25rem', marginBottom: '1rem' }}>🎨</div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
+                Consistent Colors
               </h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Vite provides instant server start and fast HMR with its modern build tooling.
+              <p>
+                Primary: #0079C2 | Accent: #FACC15 | Properly themed for light/dark modes
               </p>
             </div>
 
-            {/* Feature 2 */}
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">⚛️</div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                React Powered
+            {/* Feature Card 2 */}
+            <div className="card">
+              <div style={{ fontSize: '2.25rem', marginBottom: '1rem' }}>📐</div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
+                Spacing & Radius
               </h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Build interactive UIs with React's component-based architecture and hooks.
+              <p>
+                4px spacing scale | Consistent 4px border-radius across components
               </p>
             </div>
 
-            {/* Feature 3 */}
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">🎨</div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                Styled with Tailwind
+            {/* Feature Card 3 */}
+            <div className="card">
+              <div style={{ fontSize: '2.25rem', marginBottom: '1rem' }}>🎯</div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
+                Component Patterns
               </h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Utility-first CSS framework for rapid UI development with responsive design.
+              <p>
+                Buttons, Cards, Inputs, Badges - All follow design system standards
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 px-4 sm:py-24 bg-gradient-to-r from-purple-600 to-blue-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">
-            Ready to get started?
+      {/* Component Examples */}
+      <section style={{ padding: '4rem 1rem', background: '#f9fafb' }}>
+        <div style={{ maxWidth: '56rem', margin: '0 auto' }}>
+          <h2 style={{ fontSize: '1.875rem', fontWeight: 'bold', marginBottom: '2rem' }}>
+            Component Examples
           </h2>
-          <p className="text-purple-100 mb-8 text-lg">
-            Edit <code className="bg-purple-500/50 px-2 py-1 rounded">src/App.jsx</code> to customize this template.
+
+          {/* Button Variants */}
+          <div style={{ marginBottom: '3rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+              Button Variants
+            </h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+              <button className="btn btn-primary btn-sm">Small Primary</button>
+              <button className="btn btn-primary btn-md">Medium Primary</button>
+              <button className="btn btn-primary btn-lg">Large Primary</button>
+              <button className="btn btn-secondary btn-md">Secondary</button>
+              <button className="btn btn-ghost btn-md">Ghost</button>
+            </div>
+          </div>
+
+          {/* Input Example */}
+          <div style={{ marginBottom: '3rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+              Input Field
+            </h3>
+            <input
+              type="text"
+              placeholder="Type something..."
+              className="input"
+            />
+          </div>
+
+          {/* Badge Example */}
+          <div style={{ marginBottom: '3rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+              Badges
+            </h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <span className="badge">Design System</span>
+              <span className="badge">Tailwind CSS</span>
+              <span className="badge">React</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section style={{ padding: '4rem 1rem', background: '#0079C2', color: 'white' }}>
+        <div style={{ maxWidth: '56rem', margin: '0 auto', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '2.25rem', fontWeight: 'bold', marginBottom: '1.5rem' }}>
+            Design System Ready
+          </h2>
+          <p style={{ fontSize: '1.125rem', marginBottom: '2rem', opacity: 0.9 }}>
+            Check `.github/design-system/` for detailed patterns and guidelines
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
             <a
               href="https://vite.dev/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 bg-white text-purple-600 font-semibold rounded-lg hover:bg-purple-50 transition-colors focus:outline-none focus:ring-4 focus:ring-purple-300"
+              className="btn btn-secondary btn-lg"
             >
               Vite Docs
             </a>
@@ -109,28 +157,13 @@ function App() {
               href="https://react.dev/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 bg-purple-500/30 text-white font-semibold rounded-lg border border-white hover:bg-purple-500/50 transition-colors focus:outline-none focus:ring-4 focus:ring-purple-300"
+              className="btn btn-secondary btn-lg"
             >
               React Docs
-            </a>
-            <a
-              href="https://tailwindcss.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 bg-purple-500/30 text-white font-semibold rounded-lg border border-white hover:bg-purple-500/50 transition-colors focus:outline-none focus:ring-4 focus:ring-purple-300"
-            >
-              Tailwind Docs
             </a>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 dark:bg-black text-gray-400 py-8 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <p>Built with Vite ⚡ React ⚛️ and Tailwind CSS 🎨</p>
-        </div>
-      </footer>
     </div>
   )
 }
