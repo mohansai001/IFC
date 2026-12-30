@@ -1,0 +1,23 @@
+{
+  "name": "React Vite + Tailwind CSS",
+  "description": "Modern React application with Vite and Tailwind CSS",
+  "cwd": ".",
+  "instructions": ".github/copilot-instructions.md",
+  "templates": {
+    "component": ".github/prompts/02-reusable-component.prompt.md",
+    "setup": ".github/prompts/01-react-tw-vite-setup.prompt.md",
+    "testing": ".github/prompts/06-unit-testing.prompt.md",
+    "forms": ".github/prompts/12-react-hook-form.prompt.md"
+  },
+  "agents": {
+    "code-review": ".github/agents/code-reviewer.agent.md",
+    "debug": ".github/agents/debug.agent.md",
+    "planner": ".github/agents/planner.agent.md"
+  },
+  "rules": {
+    "accessibility": ".github/instructions/a11y.instructions.md",
+    "codeReview": ".github/instructions/code-review.instructions.md",
+    "react": ".github/instructions/reactjs.instructions.md",
+    "prompts": ".github/instructions/prompt.instructions.md"
+  }
+}
